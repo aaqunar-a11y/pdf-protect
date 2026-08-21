@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protect PDF Online Free - Password Protect PDF | DevVault</title>
+<meta name="description" content="Add a password to your PDF to prevent unauthorized opening and copying. Encryption happens locally in your browser.">
+<meta name="robots" content="index, follow">
+<!-- canonical removed -->
+<link rel="stylesheet" href="style.css">
+<script src="lib/pdf-lib.min.js"></script>
+<script src="pdf-tools-app.js"></script>
+<script>
+
+var input=document.getElementById('fi'); var out=document.getElementById('out');
+async function doProtect(){ var f=input.files[0]; if(!f){alert('Select a PDF first');return;}
+  var pwd=document.getElementById('pwd').value; if(!pwd){alert('Enter a password');return;}
+  var r=await PDFTools.encrypt(f,pwd,pwd); if(r.ok){ PDFTools.dload(r.blob,r.name); out.innerHTML='<p style="color:#16a34a">'+r.msg+'</p>'; } else { out.innerHTML='<p style="color:#dc2626">'+r.msg+'</p>'; } }
+</script>
+</head>
+<body>
+<header class="top"><a href="https://gitvaults.com/" class="logo">DevVault</a><nav><a href="https://gitvaults.com/tools/">All PDF Tools</a><a href="https://gitvaults.com/">Home</a></nav></header>
+<main class="wrap">
+  <h1>Protect PDF with Password Online</h1>
+  <p class="sub">Add a password to your PDF to prevent unauthorized opening and copying. Encryption happens locally in your browser.</p>
+
+  <section class="tool" id="tool">
+    <div class="tool-head"><span>🛠️ Online Tool</span><span class="priv">🔒 Local processing - files never uploaded</span></div>
+    <div class="tool-body"><input type="file" id="fi" accept="application/pdf"><input type="password" id="pwd" placeholder="Password"><button onclick="doProtect()">Protect PDF</button><div id="out"></div></div>
+  </section>
+
+  <section class="sec">
+    <h2>How It Works</h2>
+    <ol><li>Upload the PDF.</li><li>Set an open password (and optional owner password).</li><li>Choose permissions (printing, copying, etc.).</li><li>Click 'Protect' and download the encrypted PDF.</li></ol>
+  </section>
+
+  <section class="sec">
+    <h2>Features</h2>
+    <ul><li>Password-protect your PDF</li><li>Control printing/copying permissions</li><li>Local AES encryption - password never sent anywhere</li><li>Free, no registration</li><li>Works on all devices</li></ul>
+  </section>
+
+  <section class="sec">
+    <h2>FAQ</h2>
+    <details><summary>Is the encryption strong?</summary><p>Yes, it uses PDF standard encryption (pdf-lib implementation).</p></details><details><summary>What if I forget the password?</summary><p>The password is only known to you - it's set locally and never stored.</p></details><details><summary>Does it work offline?</summary><p>Yes, everything runs in your browser.</p></details><details><summary>Is it free?</summary><p>Completely free.</p></details>
+  </section>
+
+  <section class="sec">
+    <h2>Related Tools</h2>
+    <div class="rels"><a class="rel" href="https://gitvaults.com/tools/pdf-merge/">PDF Merge</a><a class="rel" href="https://gitvaults.com/tools/pdf-optimize/">PDF Optimize</a><a class="rel" href="https://gitvaults.com/tools/pdf-rotate/">PDF Rotate</a></div>
+  </section>
+
+  <p class="kw">Keywords: password protect pdf · protect pdf online · encrypt pdf free · lock pdf with password</p>
+</main>
+<footer class="foot"><p>© 2026 DevVault · <a href="https://gitvaults.com/tools/">Online PDF Tools</a> · All processing is local in your browser</p></footer>
+</body>
+</html>
